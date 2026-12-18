@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Engineering, free edition</title>
+<meta name="claude:search" content="A free, self-paced LLM engineering course page laid out like an online course listing, with a hero header, what you'll learn, and an 8-week curriculum accordion. Each lecture is a free YouTube video from Stanford, freeCodeCamp or Andrej Karpathy, played in the page's video player, with progress checkboxes. Similar to a Udemy-style course landing page or syllabus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f5f5f5,#171717);--red:#e4002b;--hero:#0e0e0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#f2f2f2;border-top:8px solid var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;padding-block:40px 48px;align-items:start}
+.crumb{font-size:14px;color:#bbb;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.sub{font-size:19px;color:#ddd;margin:16px 0 20px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:#ccc}
+.meta b{color:#fff}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;margin-bottom:14px}
+.card{background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.player{position:relative;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:18px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#1a1a1a 0%,#000 60%),#000}
+.poster .src{font-size:13px;color:#bbb}
+.poster .t{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:20px;line-height:1.1}
+.poster .go{position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.poster .go::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.poster .hint{font-size:13px;color:#bbb}
+.card .body{padding:18px 20px 22px}
+.now{font-size:14px;color:var(--grey)}
+.nowt{font-weight:600;margin:2px 0 14px}
+.price{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:34px}
+.cta{display:block;width:100%;margin:12px 0 16px;padding:13px;border:0;background:var(--red);color:#fff;font-weight:600;font-size:16px;min-height:44px;text-align:center;text-decoration:none}
+.inc{list-style:none;margin:0;padding:0;font-size:15px}
+.inc li{padding:4px 0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="crumb">Development › Data science › Large language models</div>
+      <span class="tag">Free</span>
+      <h1>LLM Engineering: master AI and large language models, free edition</h1>
+      <p class="sub">An 8-week, project-led path through frontier and open-source LLMs, RAG, fine-tuning with QLoRA, and agents. Built from free lectures by Stanford, freeCodeCamp and Andrej Karpathy, with Ed Donner's open-source course notebooks as the hands-on track.</p>
+      <div class="meta">
+        <span>Lecturers: <b>Stanford Online, freeCodeCamp.org, Andrej Karpathy</b></span>
+        <span>Notebooks: <b>Ed Donner (MIT licence)</b></span>
+        <span>English</span>
+      </div>
+    </div>
+    <aside class="card" id="side">
+      <div class="player" id="player"></div>
+      <div class="body">
+        <div class="now">Now playing</div>
+        <div class="nowt" id="nowt"></div>
+        <div class="price">€0</div>
+        <a class="cta" href="https://github.com/ed-donner/llm_engineering">Get the course notebooks on GitHub</a>
+        <ul class="inc" id="inc"></ul>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<style>
+main{padding-block:40px 64px}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px}
+.learn{border:1px solid var(--line);padding:22px 24px;margin-bottom:40px}
+.learn h2,.cur h2{font-size:28px;margin-bottom:16px}
+.learn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 28px}
+.learn li{padding-left:26px;position:relative;font-size:15px}
+.learn li::before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<div class="wrap">
+<div>
+  <section class="learn">
+    <h2>What you'll learn</h2>
+    <ul>
+      <li>How transformers, attention and tokenization actually work</li>
+      <li>How LLMs are pre-trained, tuned and aligned with RLHF and DPO</li>
+      <li>Building a GPT and a tokenizer from scratch, in code</li>
+      <li>Serving, optimizing and evaluating LLMs, including LLM-as-judge</li>
+      <li>Retrieval-augmented generation with embeddings, chunking and vector stores</li>
+      <li>Connecting models to tools with MCP servers and clients</li>
+      <li>Parameter-efficient fine-tuning with LoRA and QLoRA, plus Unsloth and Axolotl</li>
+      <li>Designing agents: workflows vs. autonomous loops, guardrails, human-in-the-loop</li>
+    </ul>
+  </section>
+
+  <style>
+  .curhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px;margin-bottom:12px}
+  .stats{font-size:15px;color:var(--grey)}
+  .bar{height:6px;background:var(--soft);margin:6px 0 16px}
+  .bar i{display:block;height:100%;width:0;background:var(--red)}
+  .tog{background:none;border:0;color:var(--red);font-weight:600;padding:8px 0;min-height:44px}
+  .wk{border:1px solid var(--line);border-bottom:0}
+  .wk:last-child{border-bottom:1px solid var(--line)}
+  .wk>button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 18px;background:var(--soft);border:0;text-align:left;min-height:56px}
+  .wk>button b{font-weight:600}
+  .wk>button span{font-size:14px;color:var(--grey);flex:none}
+  .wk>button::before{content:"›";font-weight:800;margin-right:10px;transition:transform .15s}
+  .wk.open>button::before{transform:rotate(90deg)}
+  .wk>button .lbl{flex:1}
+  .ls{display:none;list-style:none;margin:0;padding:6px 0}
+  .wk.open .ls{display:block}
+  .ls li{display:flex;align-items:center;gap:12px;padding:6px 18px}
+  .ls input{width:20px;height:20px;accent-color:var(--red);flex:none}
+  .ls .pl{flex:1;display:flex;gap:10px;align-items:baseline;background:none;border:0;text-align:left;padding:8px 0;min-height:44px}
+  .ls .pl::before{content:"▶";font-size:11px;color:var(--red);flex:none}
+  .ls .nb::before{content:"{ }";font-size:12px}
+  .ls .pl.on{font-weight:600}
+  .ls small{color:var(--grey);font-size:14px;flex:none}
+  .ls .who{display:block;font-size:13px;color:var(--grey);font-weight:400}
+  </style>
+  <section class="cur">
+    <div class="curhead">
+      <h2>Course content</h2>
+      <button class="tog" id="tog">Expand all weeks</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div id="weeks"></div>
+  </section>
+</div>
+
+<style>
+.aside h3{font-size:22px;margin-bottom:12px}
+.aside p{margin:0 0 14px;font-size:15px}
+.aside .box{border:1px solid var(--line);padding:20px 22px;margin-bottom:20px}
+.aside ol{margin:0;padding-left:20px;font-size:15px}
+.aside li{margin-bottom:8px}
+.note{font-size:13px;color:var(--grey)}
+</style>
+<div class="aside">
+  <div class="box">
+    <h3>How to take this course</h3>
+    <ol>
+      <li>Clone <a href="https://github.com/ed-donner/llm_engineering">ed-donner/llm_engineering</a> and follow its setup guide. It shows free model options (Ollama and others) if you don't want to pay for APIs.</li>
+      <li>Each week, watch the lectures, then work through that week's folder of notebooks.</li>
+      <li>Weeks 6–7 share one long fine-tuning course. Split it across two weeks.</li>
+      <li>Use the bonus section for deeper theory once the applied track is done.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>Requirements</h3>
+    <p>Intermediate Python and Jupyter. The Stanford lectures assume some linear algebra and basic machine learning. The applied lectures don't.</p>
+  </div>
+  <p class="note">The video lectures are free on YouTube and belong to their creators. This page only links and embeds them. The notebooks are Ed Donner's open-source companion repo for his paid course, not his paid videos.</p>
+</div>
+</div>
+</main>
+
+<script>
+{
+const yt=id=>({id,type:'v'}),pl=id=>({id,type:'p'});
+const S='Stanford CME 295',F='freeCodeCamp.org',K='Andrej Karpathy',C='Stanford CS336';
+const NB='https://github.com/ed-donner/llm_engineering';
+const weeks=[
+ {t:'Week 1: Foundations, how LLMs work',l:[
+  {n:'Lecture 1: Transformers',w:S,d:'1h 41m',...yt('114i2Kz-LZA')},
+  {n:'Lecture 2: Large language models',w:S,...yt('GaIeu3npx04')},
+  {n:'Notebooks: week 1, first LLM projects',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Week 2: How models are trained and aligned',l:[
+  {n:'Lecture 3: LLM training',w:S,...yt('S3bCDcJhz4s')},
+  {n:'Lecture 4: Reinforcement learning with LLMs',w:S,...yt('3Vaj0Oka_t4')},
+  {n:'Notebooks: week 2, frontier APIs and UIs',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Week 3: Under the hood, build it yourself',l:[
+  {n:"Let's build GPT: from scratch, in code",w:K,...yt('kCc8FmEb1nY')},
+  {n:"Let's build the GPT tokenizer",w:K,...yt('zduSFxRajkE')},
+  {n:'Code an LLM from scratch: theory to RLHF',w:F,d:'6h',...yt('p3sij8QzONQ')},
+  {n:'Notebooks: week 3, open-source models and Hugging Face',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Week 4: Serving, choosing and evaluating LLMs',l:[
+  {n:'Lecture 5: LLM systems',w:S,...yt('25KIyaeI_Fg')},
+  {n:'Lecture 7: LLM evaluation',w:S,...yt('uoSynlTDyMs')},
+  {n:'Notebooks: week 4, model selection and code generation',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Week 5: Retrieval-augmented generation (RAG)',l:[
+  {n:'Learn RAG and MCP fundamentals',w:F,d:'2h',...yt('I7_WXKhyGms')},
+  {n:'Notebooks: week 5, RAG',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Weeks 6–7: Fine-tuning with LoRA and QLoRA',l:[
+  {n:'Fine-tune LLMs: PEFT, QLoRA, RLHF/DPO, Unsloth, Axolotl',w:F,d:'12h',...yt('CcrC5zSv1iA')},
+  {n:'Notebooks: weeks 6–7, fine-tuning frontier and open models',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Week 8: Agents',l:[
+  {n:'Lecture 6: AI agents',w:S,...yt('nU2a2lm6vDE')},
+  {n:'AI agents for beginners',w:F,d:'3h',...yt('AZDSpS5v57w')},
+  {n:'Notebooks: week 8, autonomous agentic capstone',w:'Ed Donner, GitHub',nb:NB}]},
+ {t:'Bonus: Going deeper',l:[
+  {n:'Lecture 8: Diffusion LLMs',w:S,...yt('rkByitBwAQo')},
+  {n:'Lecture 9: Trending topics',w:S,...yt('gx4J9WvG1cY')},
+  {n:'Language modeling from scratch, full playlist',w:C,d:'19 lectures',...pl('PLoROMvodv4rMqXOcazWaTUHhq-yembLCV')},
+  {n:'Neural networks: zero to hero, full playlist',w:K,...pl('PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ')}]}
+];
+const all=weeks.flatMap((w,wi)=>w.l.map((x,li)=>({...x,key:wi+'-'+li})));
+const vids=all.filter(x=>x.id);
+const watchUrl=x=>x.type==='p'?'https://www.youtube.com/playlist?list='+x.id:'https://www.youtube.com/watch?v='+x.id;
+const embedUrl=x=>x.type==='p'?'https://www.youtube-nocookie.com/embed/videoseries?list='+x.id:'https://www.youtube-nocookie.com/embed/'+x.id;
+let framed=true;try{framed=window.self!==window.top}catch(e){framed=true}
+let done={};try{done=JSON.parse(localStorage.getItem('llmfree-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('llmfree-done',JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=vids[0].key;
+
+document.getElementById('inc').innerHTML=[
+ `${vids.length} video lectures and playlists`,
+ 'About 40 hours of core video, plus bonus series',
+ '8 weeks of Jupyter notebooks (MIT licence)',
+ 'Free models supported through Ollama',
+ 'Progress saved in this browser'].map(s=>`<li>${s}</li>`).join('');
+
+const weeksEl=document.getElementById('weeks');
+weeksEl.innerHTML=weeks.map((w,wi)=>`
+ <div class="wk${wi===0?' open':''}">
+  <button aria-expanded="${wi===0}"><span class="lbl"><b>${esc(w.t)}</b></span><span>${w.l.length} items</span></button>
+  <ul class="ls">${w.l.map((x,li)=>{const k=wi+'-'+li;return `
+   <li><input type="checkbox" id="c${k}" data-k="${k}" aria-label="Mark ${esc(x.n)} done"${done[k]?' checked':''}>
+   ${x.nb?`<a class="pl nb" href="${x.nb}">${esc(x.n)}<span class="who">${esc(x.w)}</span></a>`
+   :`<button class="pl" data-k="${k}"><span>${esc(x.n)}<span class="who">${esc(x.w)}</span></span></button>`}
+   ${x.d?`<small>${esc(x.d)}</small>`:''}</li>`}).join('')}</ul>
+ </div>`).join('');
+
+const play=k=>{
+ cur=k;const x=all.find(a=>a.key===k);
+ const p=document.getElementById('player');
+ p.innerHTML=framed
+  ?`<a class="poster" href="${watchUrl(x)}"><span class="go" aria-hidden="true"></span><span class="src">${esc(x.w)}</span><span class="t">${esc(x.n)}</span><span class="hint">Opens on YouTube. Videos play inline when this page is opened as a normal web page.</span></a>`
+  :`<iframe src="${embedUrl(x)}" title="${esc(x.n)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+ document.getElementById('nowt').textContent=x.n+' · '+x.w;
+ document.querySelectorAll('.ls .pl[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+};
+const stats=()=>{
+ const n=Object.values(done).filter(Boolean).length;
+ document.getElementById('stats').textContent=`${weeks.length} sections · ${all.length} items · ${n} of ${all.length} completed`;
+ document.getElementById('prog').style.width=(n/all.length*100)+'%';
+};
+
+weeksEl.addEventListener('click',e=>{
+ const head=e.target.closest('.wk>button');
+ if(head){const w=head.parentElement;w.classList.toggle('open');head.setAttribute('aria-expanded',w.classList.contains('open'));return}
+ const b=e.target.closest('.pl[data-k]');
+ if(b){play(b.dataset.k);if(innerWidth<900)document.getElementById('side').scrollIntoView({behavior:'smooth'})}
+});
+weeksEl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;save();stats()});
+let expanded=false;
+document.getElementById('tog').addEventListener('click',e=>{
+ expanded=!expanded;
+ document.querySelectorAll('.wk').forEach(w=>{w.classList.toggle('open',expanded);w.firstElementChild.setAttribute('aria-expanded',expanded)});
+ e.target.textContent=expanded?'Collapse all weeks':'Expand all weeks';
+});
+addEventListener('claude:export',e=>e.detail.setRows('#weeks',all.map(x=>({Section:weeks[+x.key.split('-')[0]].t,Item:x.n,By:x.w,Length:x.d||'',Link:x.nb||watchUrl(x),Done:done[x.key]?'yes':'no'}))));
+play(cur);stats();
+}
+</script>
+</body>
+</html>
