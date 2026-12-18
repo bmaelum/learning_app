@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LLM Engineering, free edition</title>
-<meta name="claude:search" content="A free, self-paced LLM engineering course page laid out like an online course listing, with a hero header, what you'll learn, and an 8-week curriculum accordion. Each lecture is a free YouTube video from Stanford, freeCodeCamp or Andrej Karpathy, played in the page's video player, with progress checkboxes. Similar to a Udemy-style course landing page or syllabus.">
+<meta name="claude:search" content="A free, self-paced LLM engineering course page laid out like an online course listing, with a hero header, what you'll learn, and an 8-week curriculum accordion. Each lecture is a free YouTube video from Stanford, freeCodeCamp or Andrej Karpathy, played in the page's video player or opened on YouTube, with progress checkboxes. Similar to a Udemy-style course landing page or syllabus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -204,7 +204,8 @@ const weeks=[
   {n:'Language modeling from scratch, full playlist',w:C,d:'19 lectures',...pl('PLoROMvodv4rMqXOcazWaTUHhq-yembLCV')},
   {n:'Neural networks: zero to hero, full playlist',w:K,...pl('PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ')}]}
 ];
-const all=weeks.flatMap((w,wi)=>w.l.map((x,li)=>({...x,key:wi+'-'+li})));
+// Stanford has turned off playback on other sites for these, so they always open on YouTube
+const all=weeks.flatMap((w,wi)=>w.l.map((x,li)=>({...x,ne:x.w===S||x.w===C,key:wi+'-'+li})));
 const vids=all.filter(x=>x.id);
 const watchUrl=x=>x.type==='p'?'https://www.youtube.com/playlist?list='+x.id:'https://www.youtube.com/watch?v='+x.id;
 const embedUrl=x=>x.type==='p'?'https://www.youtube-nocookie.com/embed/videoseries?list='+x.id:'https://www.youtube-nocookie.com/embed/'+x.id;
@@ -235,8 +236,8 @@ weeksEl.innerHTML=weeks.map((w,wi)=>`
 const play=k=>{
  cur=k;const x=all.find(a=>a.key===k);
  const p=document.getElementById('player');
- p.innerHTML=framed
-  ?`<a class="poster" href="${watchUrl(x)}"><span class="go" aria-hidden="true"></span><span class="src">${esc(x.w)}</span><span class="t">${esc(x.n)}</span><span class="hint">Opens on YouTube. Videos play inline when this page is opened as a normal web page.</span></a>`
+ p.innerHTML=framed||x.ne
+  ?`<a class="poster" href="${watchUrl(x)}"><span class="go" aria-hidden="true"></span><span class="src">${esc(x.w)}</span><span class="t">${esc(x.n)}</span><span class="hint">${x.ne?'Watch on YouTube. Stanford only allows its lectures to play there.':'Opens on YouTube. Videos play inline when this page is opened as a normal web page.'}</span></a>`
   :`<iframe src="${embedUrl(x)}" title="${esc(x.n)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
  document.getElementById('nowt').textContent=x.n+' · '+x.w;
  document.querySelectorAll('.ls .pl[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
