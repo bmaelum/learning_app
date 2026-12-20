@@ -1,0 +1,44 @@
+name: Check links
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # every night, 04:17 UTC
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+  push:
+    paths:
+      - courses.json
+      - scripts/check_links.py
+
+permissions:
+  contents: write   # commit updated embed flags
+  pages: write      # ask Pages to rebuild after that commit
+
+concurrency:
+  group: check-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check every link in courses.json
+        run: python3 -I scripts/check_links.py
+
+      # Runs even when links are broken, so flag fixes still land
+      - name: Commit updated embed flags
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet courses.json; then
+            echo "No embed flags changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update embed flags from link check" courses.json
+          git push
+          # Pushes made with the workflow token don't start a Pages build on their own
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; it will rebuild on the next push."
