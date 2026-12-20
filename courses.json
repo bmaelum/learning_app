@@ -1,0 +1,145 @@
+{
+  "courses": [
+    {
+      "id": "llm-engineering",
+      "short": "LLM Engineering",
+      "by": "Stanford CME 295",
+      "crumb": "Development › Data science › Large language models",
+      "title": "LLM Engineering: master AI and large language models, free edition",
+      "sub": "An 8-week, project-led path through frontier and open-source LLMs, RAG, fine-tuning with QLoRA, and agents. Built from free lectures by Stanford, freeCodeCamp and Andrej Karpathy, with Ed Donner's open-source course notebooks as the hands-on track.",
+      "meta": [["Lecturers", "Stanford Online, freeCodeCamp.org, Andrej Karpathy"], ["Notebooks", "Ed Donner (MIT licence)"], ["", "English"]],
+      "cta": {"label": "Get the course notebooks on GitHub", "url": "https://github.com/ed-donner/llm_engineering"},
+      "includes": ["{videos} video lectures and playlists", "About 40 hours of core video, plus bonus series", "8 weeks of Jupyter notebooks (MIT licence)", "Free models supported through Ollama", "Progress saved in this browser"],
+      "learn": [
+        "How transformers, attention and tokenization actually work",
+        "How LLMs are pre-trained, tuned and aligned with RLHF and DPO",
+        "Building a GPT and a tokenizer from scratch, in code",
+        "Serving, optimizing and evaluating LLMs, including LLM-as-judge",
+        "Retrieval-augmented generation with embeddings, chunking and vector stores",
+        "Connecting models to tools with MCP servers and clients",
+        "Parameter-efficient fine-tuning with LoRA and QLoRA, plus Unsloth and Axolotl",
+        "Designing agents: workflows vs. autonomous loops, guardrails, human-in-the-loop"
+      ],
+      "howto": [
+        "Clone [ed-donner/llm_engineering](https://github.com/ed-donner/llm_engineering) and follow its setup guide. It shows free model options (Ollama and others) if you don't want to pay for APIs.",
+        "Each week, watch the lectures, then work through that week's folder of notebooks.",
+        "Weeks 6–7 share one long fine-tuning course. Split it across two weeks.",
+        "Use the bonus section for deeper theory once the applied track is done."
+      ],
+      "requirements": "Intermediate Python and Jupyter. The Stanford lectures assume some linear algebra and basic machine learning. The applied lectures don't.",
+      "note": "The video lectures are free on YouTube and belong to their creators. This page only links and embeds them. The notebooks are Ed Donner's open-source companion repo for his paid course, not his paid videos.",
+      "weeks": [
+        {"title": "Week 1: Foundations, how LLMs work", "items": [
+          {"id": "yt:114i2Kz-LZA", "kind": "video", "yt": "114i2Kz-LZA", "title": "Lecture 1: Transformers", "length": "1h 44m", "embed": false},
+          {"id": "yt:GaIeu3npx04", "kind": "video", "yt": "GaIeu3npx04", "title": "Lecture 2: Large language models", "length": "1h 43m", "embed": false},
+          {"id": "llm-engineering/notebooks-week-1", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: week 1, first LLM projects", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Week 2: How models are trained and aligned", "items": [
+          {"id": "yt:S3bCDcJhz4s", "kind": "video", "yt": "S3bCDcJhz4s", "title": "Lecture 3: LLM training", "length": "1h 45m", "embed": false},
+          {"id": "yt:3Vaj0Oka_t4", "kind": "video", "yt": "3Vaj0Oka_t4", "title": "Lecture 4: Reinforcement learning with LLMs", "length": "1h 43m", "embed": false},
+          {"id": "llm-engineering/notebooks-week-2", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: week 2, frontier APIs and UIs", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Week 3: Under the hood, build it yourself", "items": [
+          {"id": "yt:kCc8FmEb1nY", "kind": "video", "yt": "kCc8FmEb1nY", "title": "Let's build GPT: from scratch, in code", "by": "Andrej Karpathy"},
+          {"id": "yt:zduSFxRajkE", "kind": "video", "yt": "zduSFxRajkE", "title": "Let's build the GPT tokenizer", "by": "Andrej Karpathy"},
+          {"id": "yt:p3sij8QzONQ", "kind": "video", "yt": "p3sij8QzONQ", "title": "Code an LLM from scratch: theory to RLHF", "by": "freeCodeCamp.org", "length": "6h"},
+          {"id": "llm-engineering/notebooks-week-3", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: week 3, open-source models and Hugging Face", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Week 4: Serving, choosing and evaluating LLMs", "items": [
+          {"id": "yt:25KIyaeI_Fg", "kind": "video", "yt": "25KIyaeI_Fg", "title": "Lecture 5: LLM systems", "length": "1h 47m", "embed": false},
+          {"id": "yt:uoSynlTDyMs", "kind": "video", "yt": "uoSynlTDyMs", "title": "Lecture 7: LLM evaluation", "length": "1h 45m", "embed": false},
+          {"id": "llm-engineering/notebooks-week-4", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: week 4, model selection and code generation", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Week 5: Retrieval-augmented generation (RAG)", "items": [
+          {"id": "yt:I7_WXKhyGms", "kind": "video", "yt": "I7_WXKhyGms", "title": "Learn RAG and MCP fundamentals", "by": "freeCodeCamp.org", "length": "2h"},
+          {"id": "llm-engineering/notebooks-week-5", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: week 5, RAG", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Weeks 6–7: Fine-tuning with LoRA and QLoRA", "items": [
+          {"id": "yt:CcrC5zSv1iA", "kind": "video", "yt": "CcrC5zSv1iA", "title": "Fine-tune LLMs: PEFT, QLoRA, RLHF/DPO, Unsloth, Axolotl", "by": "freeCodeCamp.org", "length": "12h"},
+          {"id": "llm-engineering/notebooks-weeks-6-7", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: weeks 6–7, fine-tuning frontier and open models", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Week 8: Agents", "items": [
+          {"id": "yt:nU2a2lm6vDE", "kind": "video", "yt": "nU2a2lm6vDE", "title": "Lecture 6: AI agents", "length": "1h 41m", "embed": false},
+          {"id": "yt:AZDSpS5v57w", "kind": "video", "yt": "AZDSpS5v57w", "title": "AI agents for beginners", "by": "freeCodeCamp.org", "length": "3h"},
+          {"id": "llm-engineering/notebooks-week-8", "kind": "link", "tag": "notebook", "url": "https://github.com/ed-donner/llm_engineering", "title": "Notebooks: week 8, autonomous agentic capstone", "by": "Ed Donner, GitHub"}
+        ]},
+        {"title": "Bonus: Going deeper", "items": [
+          {"id": "yt:rkByitBwAQo", "kind": "video", "yt": "rkByitBwAQo", "title": "Lecture 8: Diffusion LLMs", "length": "1h 48m", "embed": false},
+          {"id": "yt:gx4J9WvG1cY", "kind": "video", "yt": "gx4J9WvG1cY", "title": "Lecture 9: Trending topics", "length": "1h 45m", "embed": false},
+          {"id": "pl:PLoROMvodv4rMqXOcazWaTUHhq-yembLCV", "kind": "playlist", "yt": "PLoROMvodv4rMqXOcazWaTUHhq-yembLCV", "title": "Language modeling from scratch, full playlist", "by": "Stanford CS336", "length": "19 lectures", "embed": false},
+          {"id": "pl:PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ", "kind": "playlist", "yt": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ", "title": "Neural networks: zero to hero, full playlist", "by": "Andrej Karpathy"}
+        ]}
+      ]
+    },
+    {
+      "id": "cme295",
+      "short": "Stanford CME 295",
+      "by": "Stanford CME 295",
+      "crumb": "Stanford › Computational and mathematical engineering › Autumn 2026",
+      "title": "CME 295: Transformers and large language models",
+      "sub": "Stanford's full lecture course on how Transformers and LLMs work, from tokenization and attention to training, reinforcement learning, systems, agents, evaluation and diffusion LLMs. Nine recorded lectures with slides, plus the midterm and final with solutions.",
+      "meta": [["Instructors", "Afshine Amidi, Shervine Amidi"], ["", "Stanford, autumn 2026"], ["", "English"]],
+      "cta": {"label": "Open the CME 295 website", "url": "https://cme295.stanford.edu/"},
+      "includes": ["{videos} recorded lectures, about 16 hours", "Slides for every lecture", "Midterm and final exams with solutions", "A free illustrated cheatsheet", "Progress saved in this browser"],
+      "learn": [
+        "NLP background, tokenization, embeddings and the attention mechanism",
+        "Transformer and LLM architectures: mixture of experts, MHA/MQA/GQA, RoPE, sampling",
+        "Pretraining, midtraining, supervised finetuning and LoRA",
+        "Preference tuning with RLHF and DPO, and reasoning with GRPO",
+        "LLM systems: Flash attention, parallelism, KV caching, speculative decoding",
+        "AI agents: RAG, tool calling, MCP and coding agents",
+        "Evaluating LLMs and agents: pass@k, LLM-as-a-judge, benchmarks",
+        "Diffusion LLMs, multimodality and Vision Transformers"
+      ],
+      "howto": [
+        "Watch the lectures in order. Stanford only allows them to play on YouTube, so each one opens there.",
+        "Keep each lecture's slides open next to the video.",
+        "Take the midterm after lecture 4 and the final after lecture 9, then check the solutions.",
+        "Revise with the [CME 295 cheatsheet](https://cme295.stanford.edu/cheatsheet). The course textbook is Super Study Guide: Transformers & Large Language Models."
+      ],
+      "requirements": "Some linear algebra, probability and basic machine learning. There's no homework, only the two exams.",
+      "note": "The lectures, slides and exams belong to Stanford and the instructors. This page only links to them. Lectures you tick here also count as done in the LLM Engineering course, and the other way round.",
+      "weeks": [
+        {"title": "Part 1: Foundations", "items": [
+          {"id": "yt:114i2Kz-LZA", "kind": "video", "yt": "114i2Kz-LZA", "title": "Lecture 1: Transformers", "length": "1h 44m", "embed": false,
+           "topics": ["Background on NLP and tasks", "Tokenization", "Embeddings", "Word2vec, RNN, LSTM", "Attention mechanism", "Transformer architecture", "End-to-end example"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf"}]},
+          {"id": "yt:GaIeu3npx04", "kind": "video", "yt": "GaIeu3npx04", "title": "Lecture 2: Large language models", "length": "1h 43m", "embed": false,
+           "topics": ["Transformer model families", "LLM definition and architecture", "Mixture of experts", "MHA, MQA, GQA", "Position embeddings (RoPE and variants)", "Context length, temperature", "Sampling strategies"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture2.pdf"}]}
+        ]},
+        {"title": "Part 2: Training and reinforcement learning", "items": [
+          {"id": "yt:S3bCDcJhz4s", "kind": "video", "yt": "S3bCDcJhz4s", "title": "Lecture 3: LLM training", "length": "1h 45m", "embed": false,
+           "topics": ["Pretraining", "Midtraining, long context training", "Supervised finetuning (SFT)", "Parameter-efficient finetuning (LoRA)", "Preference tuning (RLHF, DPO)", "Reasoning", "On-policy distillation (OPD and variants)"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture3.pdf"}]},
+          {"id": "yt:3Vaj0Oka_t4", "kind": "video", "yt": "3Vaj0Oka_t4", "title": "Lecture 4: Reinforcement learning with LLMs", "length": "1h 43m", "embed": false,
+           "topics": ["Mathematical conventions", "Reward design", "Policy gradients", "Limitations", "Preference tuning with PPO (RLHF)", "Reasoning with GRPO (RLVR)", "On-policy distillation"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture4.pdf"}]},
+          {"id": "cme295/midterm-2026", "kind": "link", "tag": "exam", "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm.pdf", "title": "Midterm exam", "by": "Covers lectures 1–4",
+           "links": [{"label": "Solutions", "url": "https://cme295.stanford.edu/exams/fall26-cme295-midterm-solutions.pdf"}]}
+        ]},
+        {"title": "Part 3: Systems, agents and evaluation", "items": [
+          {"id": "yt:25KIyaeI_Fg", "kind": "video", "yt": "25KIyaeI_Fg", "title": "Lecture 5: LLM systems", "length": "1h 47m", "embed": false,
+           "topics": ["Flash attention", "Distributed training", "Data parallelism", "Model parallelism", "Inference optimizations", "KV caching", "Speculative decoding"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture5.pdf"}]},
+          {"id": "yt:nU2a2lm6vDE", "kind": "video", "yt": "nU2a2lm6vDE", "title": "Lecture 6: AI agents", "length": "1h 41m", "embed": false,
+           "topics": ["Motivation", "Retrieval-augmented generation (RAG)", "Tool calling", "Model context protocol (MCP)", "Context compaction", "Harness optimization", "Coding agents"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture6.pdf"}]},
+          {"id": "yt:uoSynlTDyMs", "kind": "video", "yt": "uoSynlTDyMs", "title": "Lecture 7: LLM evaluation", "length": "1h 45m", "embed": false,
+           "topics": ["Pass@k and rule-based metrics", "LLM-as-a-judge", "Best practices and benefits", "Biases and pitfalls", "Agent evaluation", "Benchmarks", "Dangers of benchmaxxing"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture7.pdf"}]}
+        ]},
+        {"title": "Part 4: Frontiers", "items": [
+          {"id": "yt:rkByitBwAQo", "kind": "video", "yt": "rkByitBwAQo", "title": "Lecture 8: Diffusion LLMs", "length": "1h 48m", "embed": false,
+           "topics": ["Continuous diffusion", "Discrete diffusion", "Masked diffusion", "Training", "Inference", "Remasking", "Discussion"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture8.pdf"}]},
+          {"id": "yt:gx4J9WvG1cY", "kind": "video", "yt": "gx4J9WvG1cY", "title": "Lecture 9: Trending topics", "length": "1h 45m", "embed": false,
+           "topics": ["Recap", "Multimodality", "Vision Transformer", "Parallel with image generation", "Jev, decision models", "Looped Transformer", "Closing thoughts"],
+           "links": [{"label": "Slides", "url": "https://cme295.stanford.edu/slides/fall26-cme295-lecture9.pdf"}]},
+          {"id": "cme295/final-2026", "kind": "link", "tag": "exam", "url": "https://cme295.stanford.edu/exams/fall26-cme295-final.pdf", "title": "Final exam", "by": "Covers the whole course",
+           "links": [{"label": "Solutions", "url": "https://cme295.stanford.edu/exams/fall26-cme295-final-solutions.pdf"}]}
+        ]}
+      ]
+    }
+  ]
+}
